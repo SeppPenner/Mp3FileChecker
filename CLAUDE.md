@@ -12,7 +12,7 @@ release of the version tag. Up to and including version 1.0.3 those zips were co
 
 One solution `src/Mp3FileChecker.sln` with exactly two projects:
 
-- `src/Mp3FileChecker/Mp3FileChecker.csproj`, `OutputType` `Exe`, target framework `net10.0`, the
+- `src/Mp3FileChecker/Mp3FileChecker.csproj`, `OutputType` `Exe`, target framework `net11.0`, the
   actual tool.
 - `src/Mp3FileChecker.Tests/Mp3FileChecker.Tests.csproj`, MSTest, added in version 1.0.3.0.
 
@@ -90,7 +90,7 @@ Running it, the parameters of `Main` are the command line options, see the quirk
 dotnet run --project src/Mp3FileChecker/Mp3FileChecker.csproj -- --music-folder "D:\Music" --test-mode
 ```
 
-- Single target framework `net10.0`, no multi-targeting, no `RuntimeIdentifiers` in the project file.
+- Single target framework `net11.0`, no multi-targeting, no `RuntimeIdentifiers` in the project file.
   `buildForWindows.bat` pins `win-x64` and `--self-contained true` on the command line, so the
   shipped tool needs no installed runtime. The publish is around 214 files and 78 MB, the zip of it
   around 36 MB, which is what every release adds to the git history for good. The batch stops with an error instead of printing "Build successful" when the
@@ -191,7 +191,7 @@ Do not silently "clean up" these, they are existing behaviour:
   builds a new file name per start, relative to wherever the tool was started, not next to the
   executable and not below the music folder.
 - **The "Available for" section of `README.md`** claimed Net 8.0 while the project already targeted
-  `net9.0`. It is the only place besides the project file that names the framework, update it in the
+  `net11.0`. It is the only place besides the project file that names the framework, update it in the
   same commit as a framework change instead of leaving it behind again.
 - **AppVeyor badge without CI in the repository.** `README.md` links an AppVeyor build that is
   configured outside of this repository. There is no `.github` folder and no pipeline file here.
